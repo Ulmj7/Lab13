@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/jmlu/MySecretBase/SWE_t&q/Lab13/starter
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 25 items
+
+tests_hypothesis/test_properties.py ..................F......            [100%]
+
+=================================== FAILURES ===================================
+__________ test_total_score_rejects_one_invalid_component[lab-above] ___________
+
+field_index = 1, side = 'above'
+
+    @pytest.mark.parametrize(("field_index", "side"), INVALID_COMPONENTS)
+>   @given(valid_scores=VALID_COMPONENTS, distance=st.integers(min_value=1, max_value=10_000))
+                   ^^^^^^^^^^^^^^^^^^^^
+
+tests_hypothesis/test_properties.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field_index = 1, side = 'above', valid_scores = (0, 0, 0, 0, 0), distance = 1
+
+    @pytest.mark.parametrize(("field_index", "side"), INVALID_COMPONENTS)
+    @given(valid_scores=VALID_COMPONENTS, distance=st.integers(min_value=1, max_value=10_000))
+    def test_total_score_rejects_one_invalid_component(field_index, side, valid_scores, distance):
+        scores = list(valid_scores)
+        upper = SCORE_LIMITS[field_index][1]
+        scores[field_index] = -distance if side == "below" else upper + distance
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_one_invalid_component(
+E           field_index=1,
+E           side='above',
+E           valid_scores=(0, 0, 0, 0, 0),  # or any other generated value
+E           distance=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/jmlu/MySecretBase/SWE_t&q/Lab13/starter/calc.py:64
+
+tests_hypothesis/test_properties.py:104: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-15--e9c14303.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_one_invalid_component[lab-above]
+========================= 1 failed, 24 passed in 1.03s =========================
