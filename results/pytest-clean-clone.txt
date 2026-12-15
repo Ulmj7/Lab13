@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: /tmp/lab13-verify.qHR1CLed/checkout
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.15.1
+collected 226 items
+
+tests_ai1/test_calc.py .............................................x... [ 21%]
+.................                                                        [ 29%]
+tests_ai2/test_calc.py ................................................. [ 50%]
+..........................xxx................................x           [ 78%]
+tests_hypothesis/test_properties.py ..................x......            [ 89%]
+tests_pynguin/test_calc.py ........................                      [100%]
+
+=========================== short test summary info ============================
+XFAIL tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_components[lab-above-40] - Lab scores above 40 must raise ValueError
+XFAIL tests_ai2/test_calc.py::test_total_score_rejects_out_of_range_component[lab-40.01] - Lab scores above 40 must raise ValueError
+XFAIL tests_ai2/test_calc.py::test_total_score_rejects_out_of_range_component[lab-41] - Lab scores above 40 must raise ValueError
+XFAIL tests_ai2/test_calc.py::test_total_score_rejects_out_of_range_component[lab-50] - Lab scores above 40 must raise ValueError
+XFAIL tests_ai2/test_calc.py::test_total_score_rejects_excess_lab_even_if_total_is_in_range - Lab scores above 40 must raise ValueError
+XFAIL tests_hypothesis/test_properties.py::test_total_score_rejects_one_invalid_component[lab-above] - The lab check accepts values above 40
+======================== 220 passed, 6 xfailed in 0.71s ========================
