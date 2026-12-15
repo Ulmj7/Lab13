@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/jmlu/MySecretBase/SWE_t&q/Lab13/starter
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 1 item
+
+tests_pynguin/test_calc.py F                                             [100%]
+
+=================================== FAILURES ===================================
+____________________________________ test_0 ____________________________________
+
+    def test_0():
+        with pytest.raises(ValueError):
+>           calc_.gpa(scores={-2313, "E ,O.", -3295})
+
+tests_pynguin/test_calc.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'E ,O.'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+=========================== short test summary info ============================
+FAILED tests_pynguin/test_calc.py::test_0 - TypeError: '<' not supported betw...
+============================== 1 failed in 0.07s ===============================

@@ -9,7 +9,7 @@ calc_ = sys.modules["calc"]
 
 def test_0():
     with pytest.raises(ValueError):
-        calc_.gpa(scores={-2313, "E ,O.", -3295})
+        calc_.gpa(scores=[-2313, "E ,O.", -3295])
 
 
 def test_1():
