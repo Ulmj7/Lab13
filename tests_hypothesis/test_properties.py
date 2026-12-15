@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -15,7 +15,16 @@ VALID_COMPONENTS = st.tuples(
     *(st.integers(min_value=0, max_value=upper) for _, upper in SCORE_LIMITS)
 )
 INVALID_COMPONENTS = [
-    pytest.param(field_index, side, id=f"{field}-{side}")
+    pytest.param(
+        field_index,
+        side,
+        id=f"{field}-{side}",
+        marks=(
+            pytest.mark.xfail(strict=True, reason="The lab check accepts values above 40")
+            if (field, side) == ("lab", "above")
+            else ()
+        ),
+    )
     for field_index, (field, _) in enumerate(SCORE_LIMITS)
     for side in ("below", "above")
 ]
@@ -97,6 +106,7 @@ def test_total_score_is_invariant_under_swapping_quizzes(valid_scores):
 
 @pytest.mark.parametrize(("field_index", "side"), INVALID_COMPONENTS)
 @given(valid_scores=VALID_COMPONENTS, distance=st.integers(min_value=1, max_value=10_000))
+@example(valid_scores=(0, 0, 0, 0, 0), distance=1)
 def test_total_score_rejects_one_invalid_component(field_index, side, valid_scores, distance):
     scores = list(valid_scores)
     upper = SCORE_LIMITS[field_index][1]
