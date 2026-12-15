@@ -1,0 +1,214 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/jmlu/MySecretBase/SWE_t&q/Lab13/starter
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 98 items
+
+tests_ai2/test_calc.py ................................................. [ 50%]
+..........................FFF...............FFFFF                        [100%]
+
+=================================== FAILURES ===================================
+__________ test_total_score_rejects_out_of_range_component[lab-40.01] __________
+
+field = 'lab', value = 40.01
+
+    @pytest.mark.parametrize(
+        "field, value",
+        [
+            ("att", -0.01),
+            ("att", 10.01),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("lab", 50),
+            ("lab", 50.01),
+            ("quiz1", -0.01),
+            ("quiz1", 10.01),
+            ("quiz2", -0.01),
+            ("quiz2", 10.01),
+            ("exam", -0.01),
+            ("exam", 30.01),
+        ],
+    )
+    def test_total_score_rejects_out_of_range_component(field, value):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:150: Failed
+___________ test_total_score_rejects_out_of_range_component[lab-41] ____________
+
+field = 'lab', value = 41
+
+    @pytest.mark.parametrize(
+        "field, value",
+        [
+            ("att", -0.01),
+            ("att", 10.01),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("lab", 50),
+            ("lab", 50.01),
+            ("quiz1", -0.01),
+            ("quiz1", 10.01),
+            ("quiz2", -0.01),
+            ("quiz2", 10.01),
+            ("exam", -0.01),
+            ("exam", 30.01),
+        ],
+    )
+    def test_total_score_rejects_out_of_range_component(field, value):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:150: Failed
+___________ test_total_score_rejects_out_of_range_component[lab-50] ____________
+
+field = 'lab', value = 50
+
+    @pytest.mark.parametrize(
+        "field, value",
+        [
+            ("att", -0.01),
+            ("att", 10.01),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("lab", 50),
+            ("lab", 50.01),
+            ("quiz1", -0.01),
+            ("quiz1", 10.01),
+            ("quiz2", -0.01),
+            ("quiz2", 10.01),
+            ("exam", -0.01),
+            ("exam", 30.01),
+        ],
+    )
+    def test_total_score_rejects_out_of_range_component(field, value):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:150: Failed
+______________________ test_nan_is_rejected[letter_grade] ______________________
+
+call = <function <lambda> at 0x7f4740087420>
+
+    @pytest.mark.parametrize(
+        "call",
+        [
+            pytest.param(lambda: letter_grade(NAN), id="letter_grade"),
+            pytest.param(lambda: gpa([NAN]), id="gpa"),
+            pytest.param(lambda: scholarship(NAN, 15, False), id="scholarship-gpa"),
+            pytest.param(lambda: scholarship(4.0, NAN, False), id="scholarship-credits"),
+            pytest.param(lambda: total_score(10, NAN, 10, 10, 30), id="total_score"),
+        ],
+    )
+    def test_nan_is_rejected(call):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:188: Failed
+__________________________ test_nan_is_rejected[gpa] ___________________________
+
+call = <function <lambda> at 0x7f47400874c0>
+
+    @pytest.mark.parametrize(
+        "call",
+        [
+            pytest.param(lambda: letter_grade(NAN), id="letter_grade"),
+            pytest.param(lambda: gpa([NAN]), id="gpa"),
+            pytest.param(lambda: scholarship(NAN, 15, False), id="scholarship-gpa"),
+            pytest.param(lambda: scholarship(4.0, NAN, False), id="scholarship-credits"),
+            pytest.param(lambda: total_score(10, NAN, 10, 10, 30), id="total_score"),
+        ],
+    )
+    def test_nan_is_rejected(call):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:188: Failed
+____________________ test_nan_is_rejected[scholarship-gpa] _____________________
+
+call = <function <lambda> at 0x7f4740087560>
+
+    @pytest.mark.parametrize(
+        "call",
+        [
+            pytest.param(lambda: letter_grade(NAN), id="letter_grade"),
+            pytest.param(lambda: gpa([NAN]), id="gpa"),
+            pytest.param(lambda: scholarship(NAN, 15, False), id="scholarship-gpa"),
+            pytest.param(lambda: scholarship(4.0, NAN, False), id="scholarship-credits"),
+            pytest.param(lambda: total_score(10, NAN, 10, 10, 30), id="total_score"),
+        ],
+    )
+    def test_nan_is_rejected(call):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:188: Failed
+__________________ test_nan_is_rejected[scholarship-credits] ___________________
+
+call = <function <lambda> at 0x7f4740087600>
+
+    @pytest.mark.parametrize(
+        "call",
+        [
+            pytest.param(lambda: letter_grade(NAN), id="letter_grade"),
+            pytest.param(lambda: gpa([NAN]), id="gpa"),
+            pytest.param(lambda: scholarship(NAN, 15, False), id="scholarship-gpa"),
+            pytest.param(lambda: scholarship(4.0, NAN, False), id="scholarship-credits"),
+            pytest.param(lambda: total_score(10, NAN, 10, 10, 30), id="total_score"),
+        ],
+    )
+    def test_nan_is_rejected(call):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:188: Failed
+______________________ test_nan_is_rejected[total_score] _______________________
+
+call = <function <lambda> at 0x7f47400876a0>
+
+    @pytest.mark.parametrize(
+        "call",
+        [
+            pytest.param(lambda: letter_grade(NAN), id="letter_grade"),
+            pytest.param(lambda: gpa([NAN]), id="gpa"),
+            pytest.param(lambda: scholarship(NAN, 15, False), id="scholarship-gpa"),
+            pytest.param(lambda: scholarship(4.0, NAN, False), id="scholarship-credits"),
+            pytest.param(lambda: total_score(10, NAN, 10, 10, 30), id="total_score"),
+        ],
+    )
+    def test_nan_is_rejected(call):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:188: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.15-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_out_of_range_component[lab-40.01]
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_out_of_range_component[lab-41]
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_out_of_range_component[lab-50]
+FAILED tests_ai2/test_calc.py::test_nan_is_rejected[letter_grade] - Failed: D...
+FAILED tests_ai2/test_calc.py::test_nan_is_rejected[gpa] - Failed: DID NOT RA...
+FAILED tests_ai2/test_calc.py::test_nan_is_rejected[scholarship-gpa] - Failed...
+FAILED tests_ai2/test_calc.py::test_nan_is_rejected[scholarship-credits] - Fa...
+FAILED tests_ai2/test_calc.py::test_nan_is_rejected[total_score] - Failed: DI...
+========================= 8 failed, 90 passed in 0.13s =========================
